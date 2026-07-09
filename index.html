@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCore Pro - 차세대 정밀 진단 솔루션</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1E3A8A', // Deep Blue (Trust/Medical)
+                        secondary: '#3B82F6', // Bright Blue
+                        accent: '#10B981', // Emerald (Success/Health)
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+                        <i class="fa-solid fa-heart-pulse text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-primary tracking-tight">MediCore<span class="text-secondary">Pro</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features" class="text-gray-600 hover:text-primary font-medium transition-colors">특장점</a>
+                    <a href="#clinical" class="text-gray-600 hover:text-primary font-medium transition-colors">임상결과</a>
+                    <a href="#specs" class="text-gray-600 hover:text-primary font-medium transition-colors">제품사양</a>
+                    <a href="#contact" class="bg-primary text-white px-6 py-2.5 rounded-full font-medium hover:bg-blue-900 transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200">
+                        도입 문의
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#features" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50">특장점</a>
+                <a href="#clinical" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50">임상결과</a>
+                <a href="#specs" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50">제품사양</a>
+                <a href="#contact" class="block px-3 py-3 mt-4 text-center rounded-md text-base font-medium bg-primary text-white hover:bg-blue-900">도입 문의</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-primary font-semibold text-sm mb-6">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                        </span>
+                        식약처(KFDA) 및 FDA 승인 완료
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6">
+                        진단의 새로운 기준, <br>
+                        <span class="text-primary">초정밀 AI 분석 시스템</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        MediCore Pro는 최신 인공지능 알고리즘을 탑재하여 기존 대비 30% 향상된 정확도로 의료진의 빠르고 정확한 진단을 지원합니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-900 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            제품 카탈로그 신청 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#features" class="bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-50 transition-all flex items-center justify-center gap-2">
+                            자세히 보기
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Product Image -->
+                <div class="lg:w-1/2 reveal active">
+                    <div class="relative rounded-2xl shadow-2xl overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
+                        <!-- Placeholder for Medical Device -->
+                        <img src="https://placehold.co/800x600/ffffff/1E3A8A?text=MediCore+Pro+Device\n(High-res+Product+Render)" 
+                             alt="MediCore Pro Medical Device" 
+                             class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute bottom-6 left-6 z-20 bg-white/90 backdrop-blur rounded-xl p-4 shadow-lg flex items-center gap-3">
+                            <div class="bg-green-100 text-green-600 p-2 rounded-full">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">진단 정확도</p>
+                                <p class="text-xl font-black text-gray-900">99.8%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background decorative elements -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl -z-10"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Key Features</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">혁신적인 기술로 진료 환경을 바꿉니다</h3>
+                <p class="text-gray-600 text-lg">의료진의 업무 피로도를 낮추고, 환자에게는 더 나은 의료 서비스를 제공할 수 있도록 설계되었습니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-primary mb-6">
+                        <i class="fa-solid fa-microchip text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">AI 딥러닝 분석 알고리즘</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        수십만 건의 임상 데이터를 학습한 AI 엔진이 미세한 병변까지 실시간으로 감지하여 오진율을 획기적으로 낮춥니다.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-primary mb-6">
+                        <i class="fa-solid fa-tachometer-fast text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">초고속 데이터 처리</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        검사 즉시 3초 이내에 분석 결과를 화면에 출력하여, 응급 상황에서도 신속한 의사결정이 가능합니다.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 reveal">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-primary mb-6">
+                        <i class="fa-solid fa-network-wired text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">병원 EMR 완벽 연동</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        국내외 주요 PACS 및 EMR 시스템과 플러그 앤 플레이 방식으로 완벽하게 호환되어 도입 즉시 사용 가능합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Results (Social Proof) -->
+    <section id="clinical" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <img src="https://placehold.co/600x700/f3f4f6/1E3A8A?text=Clinical+Trial+Graph\n(Data+Visualization)" 
+                         alt="임상 시험 데이터 그래프" 
+                         class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Clinical Evidence</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">데이터로 증명된 탁월한 신뢰성</h3>
+                    <p class="text-gray-600 text-lg mb-8">
+                        국내 상급종합병원 5곳에서 진행된 다기관 임상시험 결과, 기존 진단 방식 대비 월등한 성능 향상이 입증되었습니다.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-accent/20 text-accent p-2 rounded-full">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900">민감도 98.5%, 특이도 97.2%</h4>
+                                <p class="text-gray-600 mt-1">위양성 및 위음성 비율을 최소화하여 불필요한 재검사 비용을 절감합니다.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-accent/20 text-accent p-2 rounded-full">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900">검사 소요시간 40% 단축</h4>
+                                <p class="text-gray-600 mt-1">하루 평균 더 많은 환자를 진료할 수 있어 병원 운영 효율성이 증대됩니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 p-6 bg-gray-50 border-l-4 border-primary rounded-r-lg italic text-gray-700">
+                        "MediCore Pro 도입 후, 미세 병변을 조기에 발견하는 사례가 크게 늘었습니다. 직관적인 UI 덕분에 수련의들도 쉽게 활용할 수 있습니다."
+                        <div class="mt-3 font-bold text-gray-900 not-italic">- 대한의료원 영상의학과 김OO 교수</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section id="specs" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-secondary font-bold tracking-wide uppercase text-sm mb-2">Technical Specifications</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">제품 상세 사양</h3>
+                <p class="text-gray-400 text-lg">의료 현장의 다양한 요구사항을 충족하는 최고 수준의 하드웨어 스펙</p>
+            </div>
+
+            <div class="bg-gray-800 rounded-2xl overflow-hidden border border-gray-700 shadow-2xl reveal">
+                <table class="w-full text-left border-collapse">
+                    <tbody>
+                        <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">모델명</th>
+                            <td class="p-6 font-bold text-white">MediCore Pro (MCP-2026)</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">크기 및 무게</th>
+                            <td class="p-6 text-gray-300">450(W) x 320(D) x 180(H) mm / 5.2kg</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">디스플레이</th>
+                            <td class="p-6 text-gray-300">15.6인치 4K UHD 의료용 모니터 (터치스크린 지원)</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">프로세서</th>
+                            <td class="p-6 text-gray-300">의료용 인증 AI 전용 NPU 탑재 옥타코어 프로세서</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">연결 및 인터페이스</th>
+                            <td class="p-6 text-gray-300">Wi-Fi 6, Bluetooth 5.2, USB-C 3.0, HDMI, DICOM 3.0 호환</td>
+                        </tr>
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <th class="p-6 text-gray-300 font-medium w-1/3 bg-gray-800/50">인증 현황</th>
+                            <td class="p-6 text-gray-300 flex gap-2">
+                                <span class="bg-gray-700 px-3 py-1 rounded text-sm">KFDA (2등급)</span>
+                                <span class="bg-gray-700 px-3 py-1 rounded text-sm">FDA 510(k)</span>
+                                <span class="bg-gray-700 px-3 py-1 rounded text-sm">CE MDR</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 bg-blue-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">도입 문의 및 데모 신청</h2>
+                    <p class="text-gray-600">전문 컨설턴트가 병원 환경에 맞는 최적의 솔루션을 제안해 드립니다. <br class="hidden md:block">지금 바로 장비 데모 시연을 신청해보세요.</p>
+                </div>
+                
+                <form onsubmit="event.preventDefault(); alert('데모 신청이 완료되었습니다. 담당자가 곧 연락드리겠습니다.');" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">병원/기관명 *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="예: 한국대학교병원">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">담당자 성함 / 직책 *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="예: 홍길동 과장">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">연락처 *</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="010-0000-0000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">이메일 *</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="user@hospital.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">문의 내용</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none resize-none" placeholder="도입 예상 시기, 궁금한 점 등을 자유롭게 남겨주세요."></textarea>
+                    </div>
+                    
+                    <div class="flex items-start mb-6">
+                        <div class="flex items-center h-5">
+                            <input id="privacy" type="checkbox" required class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary">
+                        </div>
+                        <label for="privacy" class="ml-2 text-sm font-medium text-gray-600">개인정보 수집 및 이용에 동의합니다. (필수)</label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:bg-blue-900 transition-colors shadow-lg text-lg">
+                        무료 방문 데모 신청하기
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gray-400 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-800 tracking-tight">MediCore<span class="text-gray-500">Pro</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        (주)메디코어시스템즈 | 대표이사: 김메디 <br>
+                        사업자등록번호: 123-45-67890 | 통신판매업신고: 제2026-서울강남-0123호 <br>
+                        주소: 서울특별시 강남구 테헤란로 123, 45층 (메디타워)
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        고객센터: <span class="font-bold">1588-0000</span> (평일 09:00 - 18:00)
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-900 mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">회사소개</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">공지사항</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">고객지원(FAQ)</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">파트너 모집</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-gray-900 mb-4">Legal</h5>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">이용약관</a></li>
+                        <li><a href="#" class="font-bold hover:text-primary transition-colors">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Medical Disclaimer (Crucial for Medical Devices) -->
+            <div class="border-t border-gray-200 pt-8 text-center">
+                <div class="inline-block border border-gray-300 bg-white px-6 py-3 rounded-lg shadow-sm mb-6">
+                    <p class="text-sm text-gray-700 font-bold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                        본 제품은 "의료기기"이며, "사용상의 주의사항"과 "사용방법"을 잘 읽고 사용하십시오.
+                    </p>
+                    <p class="text-xs text-gray-500 mt-1">심의번호: 제 2026-I10-00-1234 호</p>
+                </div>
+                <p class="text-xs text-gray-400">
+                    &copy; 2026 MediCore Systems Inc. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = btn.querySelector('i');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            });
+
+            // Close mobile menu on click
+            const mobileLinks = menu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // Scroll Animation (Reveal on scroll)
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 150;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+            
+            // Trigger once on load in case elements are already in view
+            setTimeout(reveal, 100);
+
+            // Change navbar style on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
